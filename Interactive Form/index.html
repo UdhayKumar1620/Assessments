@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration Form</title>
+  <style>
+    /* Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+    }
+
+    .form-container {
+      background: white;
+      padding: 2rem 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #222;
+      font-weight: 700;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Floating label container */
+    .form-group {
+      position: relative;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    /* Inputs */
+    input, select {
+      width: 100%;
+      padding: 1.1rem 0.8rem 0.4rem 0.8rem;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: transparent;
+      outline-offset: 2px;
+      transition: border-color 0.3s ease;
+    }
+
+    /* Remove default input autofill background for consistency */
+    input:-webkit-autofill {
+      box-shadow: 0 0 0 1000px white inset;
+      -webkit-text-fill-color: #222;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    /* Labels */
+    label {
+      position: absolute;
+      top: 50%;
+      left: 0.8rem;
+      color: #777;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 1rem;
+      background: white;
+      padding: 0 0.25rem;
+      transition: top 0.3s ease, font-size 0.3s ease, color 0.3s ease;
+    }
+
+    /* Float label when input focused or filled */
+    input:focus + label,
+    input:not(:placeholder-shown) + label,
+    select:focus + label,
+    select:not([value=""]) + label {
+      top: -0.6rem;
+      font-size: 0.8rem;
+      color: #0077cc;
+    }
+
+    /* Placeholder transparent */
+    input::placeholder {
+      color: transparent;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #777 50%),
+        linear-gradient(135deg, #777 50%, transparent 50%),
+        linear-gradient(to right, #ccc, #ccc);
+      background-position:
+        calc(100% - 20px) calc(1em + 2px),
+        calc(100% - 15px) calc(1em + 2px),
+        calc(100% - 25px) 1em;
+      background-size: 5px 5px, 5px 5px, 1px 1.5em;
+      background-repeat: no-repeat;
+      padding-right: 2.5rem;
+    }
+
+    /* Submit button */
+    button {
+      background-color: #0077cc;
+      color: white;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover,
+    button:focus {
+      background-color: #005fa3;
+      outline: none;
+    }
+
+    /* Error and validation styling */
+    input:invalid:not(:focus):not(:placeholder-shown),
+    select:invalid:not(:focus) {
+      border-color: #e74c3c;
+      background-image: none; /* remove arrow on invalid select */
+    }
+
+    input:invalid:not(:focus):not(:placeholder-shown) + label,
+    select:invalid:not(:focus) + label {
+      color: #e74c3c;
+    }
+
+    /* Responsive - form width */
+    @media (max-width: 480px) {
+      .form-container {
+        max-width: 100%;
+        padding: 1.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container" role="region" aria-label="Registration form">
+    <h2>Register</h2>
+    <form novalidate>
+      <div class="form-group">
+        <input type="text" id="name" name="name" placeholder="Full Name" required minlength="2" aria-required="true" />
+        <label for="name">Full Name</label>
+      </div>
+
+      <div class="form-group">
+        <input type="email" id="email" name="email" placeholder="Email Address" required aria-required="true" />
+        <label for="email">Email Address</label>
+      </div>
+
+      <div class="form-group">
+        <input type="password" id="password" name="password" placeholder="Password" required minlength="6" aria-required="true" />
+        <label for="password">Password</label>
+      </div>
+
+      <div class="form-group">
+        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm Password" required minlength="6" aria-required="true" />
+        <label for="confirm-password">Confirm Password</label>
+      </div>
+
+      <div class="form-group">
+        <select id="role" name="role" required aria-required="true" value="">
+          <option value="" disabled selected></option>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+          <option value="moderator">Moderator</option>
+        </select>
+        <label for="role">Role</label>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</body>
+</html>

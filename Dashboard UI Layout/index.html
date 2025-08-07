@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Container - flex layout */
+    .dashboard {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      flex-shrink: 0;
+      width: 250px;
+      background-color: #24292e;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding-top: 1rem;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .sidebar-header {
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #444c56;
+      text-align: center;
+      letter-spacing: 1px;
+      user-select: none;
+    }
+
+    nav.sidebar-nav {
+      margin-top: 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-left: 0.5rem;
+    }
+
+    nav.sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.2s;
+    }
+
+    nav.sidebar-nav a:hover,
+    nav.sidebar-nav a:focus {
+      background-color: #0366d6;
+      outline: none;
+    }
+
+    /* Icons (SVG) */
+    nav.sidebar-nav a svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Main content area */
+    .main-content {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 2rem;
+      background-color: #fff;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    /* Header inside main content */
+    .main-header {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #222;
+    }
+
+    /* Example content for dashboard */
+    .cards {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background-color: #0366d6;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      flex: 1 1 200px;
+      min-width: 150px;
+      box-shadow: 0 2px 6px rgba(3,102,214,0.4);
+      user-select: none;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* Table styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f9fafb;
+      font-weight: 600;
+      color: #555;
+    }
+
+    tr:hover {
+      background-color: #f1f8ff;
+    }
+
+    /* Responsive - collapse sidebar on small screens */
+    @media (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 70%;
+        max-width: 250px;
+        height: 100vh;
+        transform: translateX(-100%);
+        z-index: 1000;
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .sidebar-header {
+        border-bottom: none;
+      }
+
+      .main-content {
+        padding: 1rem 1.5rem;
+        margin-top: 56px; /* height of top nav */
+      }
+
+      /* Mobile top nav bar to toggle sidebar */
+      .mobile-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background-color: #24292e;
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 0 1rem;
+        z-index: 1100;
+        user-select: none;
+      }
+
+      .mobile-nav button {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .mobile-nav .title {
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin-left: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile navigation bar (shown on small screens) -->
+  <div class="mobile-nav" aria-label="Mobile Navigation" role="banner">
+    <button aria-label="Toggle sidebar menu" id="sidebarToggle" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+    <div class="title">Admin Dashboard</div>
+  </div>
+
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Sidebar Navigation">
+      <div class="sidebar-header" tabindex="0">Admin Panel</div>
+      <nav class="sidebar-nav">
+        <a href="#" tabindex="0" aria-label="Dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13h8V3H3v10zm10 8h8v-6h-8v6zm0-8h8V3h-8v10zM3 21h8v-6H3v6z"/></svg>
+          Dashboard
+        </a>
+        <a href="#" tabindex="0" aria-label="Users">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5s-3 1.34-3 3 1.34 3 3 3zm0 2c-2 0-6 1-6 3v2h12v-2c0-2-4-3-6-3zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45v2h6v-2c0-2-4-3-6-3z"/></svg>
+          Users
+        </a>
+        <a href="#" tabindex="0" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14 12.94a7.007 7.007 0 0 0 .04-1.94l2.03-1.58-1.81-3.13-2.42.98a6.977 6.977 0 0 0-1.68-1.68l.98-2.42-3.13-1.81-1.59 2.03a7.007 7.007 0 0 0-1.94.04l-1.06-2.32H5v3h2.07c-.04.31-.07.62-.07.94s.03.63.07.94H5v3h2.07l1.06-2.32c.64.04 1.28.11 1.89.23l1.55-1.55 1.55 1.55c.61-.12 1.25-.19 1.89-.23L16.93 18H19v-3h-2.07z"/></svg>
+          Settings
+        </a>
+        <a href="#" tabindex="0" aria-label="Logout">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 13v-2H7V7l-5 5 5 5v-4zM20 3h-8v2h8v14h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+          Logout
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content" role="main">
+      <header class="main-header" tabindex="0">Welcome to the Admin Dashboard</header>
+
+      <div class="cards" aria-label="Summary cards">
+        <div class="card" tabindex="0" aria-label="Users count">
+          <h3>Users</h3>
+          <p>1,342</p>
+        </div>
+        <div class="card" tabindex="0" aria-label="Revenue">
+          <h3>Revenue</h3>
+          <p>$53,220</p>
+        </div>
+        <div class="card" tabindex="0" aria-label="Orders">
+          <h3>Orders</h3>
+          <p>1,024</p>
+        </div>
+        <div class="card" tabindex="0" aria-label="Pending Tickets">
+          <h3>Tickets</h3>
+          <p>12</p>
+        </div>
+      </div>
+
+      <section aria-labelledby="recent-activities-label">
+        <h2 id="recent-activities-label" tabindex="0" style="margin-bottom: 1rem; font-size: 1.5rem; color:#333;">
+          Recent Activities
+        </h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">User</th>
+              <th scope="col">Action</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr tabindex="0">
+              <td>Jane Doe</td>
+              <td>Created a new post</td>
+              <td>2025-08-06</td>
+            </tr>
+            <tr tabindex="0">
+              <td>John Smith</td>
+              <td>Updated settings</td>
+              <td>2025-08-05</td>
+            </tr>
+            <tr tabindex="0">
+              <td>Emily Johnson</td>
+              <td>Deleted a comment</td>
+              <td>2025-08-04</td>
+            </tr>
+            <tr tabindex="0">
+              <td>Michael Brown</td>
+              <td>Added new user</td>
+              <td>2025-08-03</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Toggle sidebar on mobile
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      sidebar.classList.toggle('active');
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+          sidebar.classList.remove('active');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

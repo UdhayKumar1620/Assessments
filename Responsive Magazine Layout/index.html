@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Magazine Layout</title>
+  <style>
+    /* Reset and base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.65;
+      color: #333;
+      background: #faf9f7;
+      padding: 1rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Page grid layout */
+    .page {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      gap: 1.5rem;
+      min-height: 100vh;
+    }
+
+    header {
+      grid-area: header;
+      background: #222;
+      color: white;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-family: 'Georgia', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      user-select: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    aside.sidebar {
+      grid-area: sidebar;
+      background: #f2f0eb;
+      padding: 1.5rem 2rem;
+      border-left: 4px solid #c49e4f;
+      font-family: 'Arial', sans-serif;
+      font-size: 1rem;
+      color: #555;
+      position: sticky;
+      top: 1rem;
+      height: fit-content;
+      line-height: 1.5;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+    }
+
+    aside.sidebar h2 {
+      margin-top: 0;
+      color: #a67c00;
+      font-weight: 700;
+      border-bottom: 2px solid #c49e4f;
+      padding-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    main.content {
+      grid-area: main;
+      background: white;
+      padding: 2rem 3rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      column-count: 3;
+      column-gap: 3rem;
+      font-size: 1.1rem;
+      font-family: Georgia, serif;
+      color: #222;
+      text-align: justify;
+    }
+
+    main.content h2 {
+      break-before: column;  /* starts new column for article headings */
+      font-size: 2rem;
+      color: #b97e18;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      font-family: 'Georgia', serif;
+    }
+
+    main.content p {
+      margin-bottom: 1rem;
+    }
+
+    main.content p.drop-cap::first-letter {
+      float: left;
+      font-size: 3.2rem;
+      line-height: 1;
+      padding-right: 0.15em;
+      font-weight: 700;
+      font-family: Georgia, serif;
+      color: #b97e18;
+      font-style: normal;
+      user-select: none;
+    }
+
+    footer {
+      grid-area: footer;
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      user-select: none;
+      margin-top: 2rem;
+      border-top: 1px solid #444;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .page {
+        grid-template-columns: 1fr 2fr;
+        column-gap: 1rem;
+      }
+      main.content {
+        column-count: 2;
+        column-gap: 2rem;
+        padding: 1.5rem 2rem;
+      }
+      aside.sidebar {
+        padding: 1rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      /* Stack layout */
+      .page {
+        display: block;
+      }
+      header, aside.sidebar, main.content, footer {
+        max-width: 100%;
+        margin: 0 0 2rem;
+        box-shadow: none;
+        padding: 1rem;
+      }
+      main.content {
+        column-count: 1;
+        padding: 1rem 0;
+      }
+      aside.sidebar {
+        border-left: none;
+        border-top: 3px solid #c49e4f;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" role="main">
+
+    <header>
+      THE MODERN READER
+    </header>
+
+    <aside class="sidebar" aria-label="Magazine Sidebar">
+      <h2>Editor's Picks</h2>
+      <p><strong>From the Archive:</strong> Dive into last year's exclusive interviews.</p>
+      <p><strong>Upcoming:</strong> Special feature on urban gardening trends.</p>
+      <p><strong>Subscribe:</strong> Get our print edition delivered monthly.</p>
+    </aside>
+
+    <main class="content">
+      <article>
+        <h2>The Dawn of Sustainable Living</h2>
+        <p class="drop-cap">
+          In recent years, the movement towards sustainability has gained remarkable momentum. As more individuals and communities recognize the impact of their choices on the environment, sustainable living is no longer a niche lifestyle—it’s becoming the mainstream.
+        </p>
+        <p>
+          Solar energy advancements, green architecture, and zero-waste initiatives are just the beginning. This article explores the innovative approaches shaping the future and practical tips for embracing a greener way of life.
+        </p>
+      </article>
+
+      <article>
+        <h2>Urban Spaces: Redefining Community</h2>
+        <p class="drop-cap">
+          Cities are redesigning themselves to foster stronger communities and healthier environments. From shared gardens to pedestrian-friendly streets, urban planners are placing people over cars.
+        </p>
+        <p>
+          Discover how these transformations are not only improving the quality of life but also sparking social innovation that connects urban residents like never before.
+        </p>
+      </article>
+
+      <article>
+        <h2>Tech and Tradition: The Art of Craftsmanship</h2>
+        <p class="drop-cap">
+          In the era of mass production, handcrafted goods carry a new prestige. Technology is being married to tradition through digital fabrication techniques that respect artisans' skills.
+        </p>
+        <p>
+          We delve into stories of creators who preserve heritage while innovating, blending the old and the new in unique ways.
+        </p>
+      </article>
+
+    </main>
+
+    <footer>
+      &copy; 2025 The Modern Reader Magazine. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>

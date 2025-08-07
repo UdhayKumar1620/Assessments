@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Awesome Gadget - Product Landing Page</title>
+  <style>
+    /* Reset and base styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #fafafa;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    button, .btn {
+      cursor: pointer;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+      text-align: center;
+      user-select: none;
+    }
+
+    button:hover,
+    .btn:hover,
+    button:focus,
+    .btn:focus {
+      background-color: #005fa3;
+      outline: none;
+    }
+
+    /* Container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* HEADER / HERO */
+    header.hero {
+      background: linear-gradient(135deg, #0077cc 0%, #004a99 100%);
+      color: white;
+      padding: 4rem 1rem 6rem;
+      text-align: center;
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+    }
+
+    header.hero h1 {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    header.hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 500;
+    }
+
+    header.hero .btn-primary {
+      font-size: 1.25rem;
+      padding: 1rem 2rem;
+      border-radius: 40px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      user-select: none;
+    }
+
+    /* FEATURES SECTION */
+    section.features {
+      padding: 4rem 1rem 3rem;
+      background-color: white;
+    }
+
+    section.features h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      color: #0077cc;
+      font-weight: 700;
+    }
+
+    .features-grid {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    article.feature-card {
+      background-color: #f0f8ff;
+      flex: 1 1 280px;
+      min-width: 260px;
+      padding: 2rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 119, 204, 0.15);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    article.feature-card:hover,
+    article.feature-card:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 119, 204, 0.3);
+      outline: none;
+    }
+
+    article.feature-card svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      fill: #0077cc;
+    }
+
+    article.feature-card h3 {
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #004a99;
+    }
+
+    article.feature-card p {
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.4;
+    }
+
+    /* PRICING SECTION */
+    section.pricing {
+      padding: 3rem 1rem 4rem;
+      background-color: #e9f0f7;
+    }
+
+    section.pricing h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      color: #0077cc;
+      font-weight: 700;
+    }
+
+    .pricing-grid {
+      display: grid;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    article.pricing-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    article.pricing-card:hover,
+    article.pricing-card:focus-within {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+      outline: none;
+    }
+
+    article.pricing-card h3 {
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #004a99;
+      text-align: center;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #0077cc;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    ul.features-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 2rem;
+      color: #444;
+      flex-grow: 1;
+    }
+
+    ul.features-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+      font-weight: 500;
+    }
+
+    ul.features-list li:last-child {
+      border-bottom: none;
+    }
+
+    .btn-secondary {
+      background-color: #004a99;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      transition: background-color 0.3s ease;
+      align-self: center;
+      user-select: none;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      background-color: #002a60;
+      outline: none;
+    }
+
+    /* FOOTER */
+    footer.site-footer {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+      background-color: #fff;
+      border-top: 1px solid #ddd;
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header.hero h1 {
+        font-size: 2.25rem;
+      }
+      section.features h2,
+      section.pricing h2 {
+        font-size: 1.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header.hero h1 {
+        font-size: 1.75rem;
+      }
+      header.hero p {
+        font-size: 1rem;
+      }
+      .features-grid {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <header class="hero" role="banner">
+    <div class="container">
+      <h1>Meet the Awesome Gadget</h1>
+      <p>The next generation gadget designed to simplify your life. Sleek, powerful, and made for everyone.</p>
+      <a href="#pricing" class="btn btn-primary" role="button">Buy Now</a>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="features" aria-labelledby="features-title">
+    <h2 id="features-title">Features</h2>
+    <div class="features-grid">
+      <article class="feature-card" tabindex="0" aria-label="Battery Life Feature">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M16 6V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h2v-8h-2z"/>
+        </svg>
+        <h3>All-day Battery</h3>
+        <p>Stay powered throughout the day with up to 24 hours of battery life on a single charge.</p>
+      </article>
+      <article class="feature-card" tabindex="0" aria-label="Water Resistance Feature">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M12 3a9 9 0 0 1 9 9c0 5-4 9-9 9S3 17 3 12a9 9 0 0 1 9-9z"/>
+        </svg>
+        <h3>Water Resistant</h3>
+        <p>Take it anywhere you go — splash-proof and sweat-proof for your active lifestyle.</p>
+      </article>
+      <article class="feature-card" tabindex="0" aria-label="Smart Connectivity Feature">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M12 3a9 9 0 0 1 9 9h-2a7 7 0 1 0-7 7v2a9 9 0 0 1 0-18z"/>
+        </svg>
+        <h3>Smart Connectivity</h3>
+        <p>Seamlessly connect to all your devices with Bluetooth 5.0 and Wi-Fi 6 technology.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">Choose Your Plan</h2>
+    <div class="pricing-grid">
+
+      <article class="pricing-card" tabindex="0" aria-label="Basic plan pricing">
+        <h3>Basic</h3>
+        <p class="price">$29<span style="font-size:1rem;">/mo</span></p>
+        <ul class="features-list">
+          <li>1 Gadget</li>
+          <li>Standard Support</li>
+          <li>1 Year Warranty</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" role="button">Get Started</a>
+      </article>
+
+      <article class="pricing-card" tabindex="0" aria-label="Pro plan pricing">
+        <h3>Pro</h3>
+        <p class="price">$49<span style="font-size:1rem;">/mo</span></p>
+        <ul class="features-list">
+          <li>2 Gadgets</li>
+          <li>Priority Support</li>
+          <li>2 Year Warranty</li>
+          <li>Free Shipping</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" role="button">Buy Now</a>
+      </article>
+
+      <article class="pricing-card" tabindex="0" aria-label="Enterprise plan pricing">
+        <h3>Enterprise</h3>
+        <p class="price">$79<span style="font-size:1rem;">/mo</span></p>
+        <ul class="features-list">
+          <li>5 Gadgets</li>
+          <li>24/7 Dedicated Support</li>
+          <li>3 Year Warranty</li>
+          <li>Custom Solutions</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" role="button">Contact Sales</a>
+      </article>
+      
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    &copy; 2025 Awesome Gadget, Inc. All rights reserved.
+  </footer>
+</body>
+</html>

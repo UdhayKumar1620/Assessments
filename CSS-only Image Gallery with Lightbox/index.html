@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>High-Quality Responsive CSS-only Image Gallery with Lightbox</title>
+<style>
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #fff;
+    color: #222;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #0077cc;
+  }
+
+  /* Gallery grid container */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* Gallery items */
+  .gallery a {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    cursor: zoom-in;
+    position: relative;
+  }
+
+  .gallery a img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    display: block;
+    border-radius: 8px;
+  }
+
+  /* Hover effect: zoom and slight dim */
+  .gallery a:hover img,
+  .gallery a:focus img {
+    transform: scale(1.05);
+    filter: brightness(0.85);
+  }
+
+  /* ----------- LIGHTBOX ---------- */
+
+  /* Overlay background */
+  .lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  /* Show lightbox when targeted */
+  .lightbox:target {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Lightbox content */
+  .lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 10px;
+    background: #111;
+    box-shadow: 0 0 30px #000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Large image */
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 10px 10px 0 0;
+  }
+
+  /* Caption */
+  .lightbox-caption {
+    padding: 0.75rem 1rem;
+    color: #eee;
+    font-size: 1rem;
+    background: #222;
+    width: 100%;
+    text-align: center;
+    user-select: none;
+  }
+
+  /* Close button */
+  .lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 2rem;
+    color: #eee;
+    text-decoration: none;
+    font-weight: bold;
+    user-select: none;
+    padding: 0 8px;
+    line-height: 1;
+    transition: color 0.3s ease;
+    z-index: 1001;
+  }
+
+  .lightbox-close:hover,
+  .lightbox-close:focus {
+    color: #ff4444;
+    outline: none;
+  }
+
+  /* Accessibility */
+  .gallery a {
+    outline-offset: 3px;
+  }
+
+  /* Responsive scaling for small screens */
+  @media (max-width: 480px) {
+    .gallery a img {
+      height: 100px;
+    }
+    .lightbox-content img {
+      max-height: 60vh;
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>High-Quality Responsive CSS-only Image Gallery with Lightbox</h1>
+
+  <div class="gallery" role="list">
+
+    <!-- Gallery items -->
+    <a href="#img1" role="listitem" aria-labelledby="caption1" tabindex="0">
+      <img 
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" 
+        srcset="
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=200&q=80 200w,
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80 400w,
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80 800w
+        "
+        sizes="(max-width:480px) 150px, 180px"
+        alt="Mountain landscape"
+        loading="lazy" 
+      />
+    </a>
+
+    <a href="#img2" role="listitem" aria-labelledby="caption2" tabindex="0">
+      <img 
+        src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=400&q=80" 
+        srcset="
+          https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=200&q=80 200w,
+          https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=400&q=80 400w,
+          https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80 800w
+        "
+        sizes="(max-width:480px) 150px, 180px"
+        alt="Sunset over the ocean"
+        loading="lazy" 
+      />
+    </a>
+
+    <a href="#img3" role="listitem" aria-labelledby="caption3" tabindex="0">
+      <img 
+        src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=400&q=80" 
+        srcset="
+          https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=200&q=80 200w,
+          https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=400&q=80 400w,
+          https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80 800w
+        "
+        sizes="(max-width:480px) 150px, 180px"
+        alt="Forest path"
+        loading="lazy" 
+      />
+    </a>
+
+    <a href="#img4" role="listitem" aria-labelledby="caption4" tabindex="0">
+      <img 
+        src="https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=400&q=80" 
+        srcset="
+          https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=200&q=80 200w,
+          https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=400&q=80 400w,
+          https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=800&q=80 800w
+        "
+        sizes="(max-width:480px) 150px, 180px"
+        alt="City skyline at night"
+        loading="lazy" 
+      />
+    </a>
+
+  </div>
+
+  <!-- LIGHTBOX MODALS -->
+
+  <div id="img1" class="lightbox" aria-hidden="true" role="dialog" aria-label="Mountain landscape image">
+    <div class="lightbox-content">
+      <a href="#" class="lightbox-close" aria-label="Close">&times;</a>
+      <img 
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=90" 
+        alt="Mountain landscape"
+        srcset="
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=90 600w,
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=90 1200w,
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=90 1800w
+        "
+        sizes="(max-width:480px) 90vw, 80vw"
+        loading="lazy" 
+      />
+      <div id="caption1" class="lightbox-caption">Mountain landscape</div>
+    </div>
+  </div>
+
+  <div id="img2" class="lightbox" aria-hidden="true" role="dialog" aria-label="Sunset over the ocean image">
+    <div class="lightbox-content">
+      <a href="#" class="lightbox-close" aria-label="Close">&times;</a>
+      <img 
+        src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=90" 
+        alt="Sunset over the ocean"
+        srcset="
+          https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=600&q=90 600w,
+          https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=90 1200w,
+          https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=90 1800w
+        "
+        sizes="(max-width:480px) 90vw, 80vw"
+        loading="lazy" 
+      />
+      <div id="caption2" class="lightbox-caption">Sunset over the ocean</div>
+    </div>
+  </div>
+
+  <div id="img3" class="lightbox" aria-hidden="true" role="dialog" aria-label="Forest path image">
+    <div class="lightbox-content">
+      <a href="#" class="lightbox-close" aria-label="Close">&times;</a>
+      <img 
+        src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=90" 
+        alt="Forest path"
+        srcset="
+          https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=90 600w,
+          https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=90 1200w,
+          https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=90 1800w
+        "
+        sizes="(max-width:480px) 90vw, 80vw"
+        loading="lazy" 
+      />
+      <div id="caption3" class="lightbox-caption">Forest path</div>
+    </div>
+  </div>
+
+  <div id="img4" class="lightbox" aria-hidden="true" role="dialog" aria-label="City skyline at night image">
+    <div class="lightbox-content">
+      <a href="#" class="lightbox-close" aria-label="Close">&times;</a>
+      <img 
+        src="https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=1200&q=90" 
+        alt="City skyline at night"
+        srcset="
+          https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=600&q=90 600w,
+          https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=1200&q=90 1200w,
+          https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=1800&q=90 1800w
+        "
+        sizes="(max-width:480px) 90vw, 80vw"
+        loading="lazy" 
+      />
+      <div id="caption4" class="lightbox-caption">City skyline at night</div>
+    </div>
+  </div>
+  
+</body>
+</html>

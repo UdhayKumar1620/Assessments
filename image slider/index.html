@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smaller CSS-Only Image Slider Carousel</title>
+<style>
+  /* Basic reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #f0f0f0;
+    padding: 1rem;
+  }
+
+  .slider {
+    position: relative;
+    width: 100%;
+    max-width: 480px; /* Decreased max width */
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    background-color: #fff;
+  }
+
+  /* Hide radio buttons */
+  input[type="radio"] {
+    display: none;
+  }
+
+  .slides {
+    display: flex;
+    width: 400%; /* 4 slides */
+    transition: transform 0.6s ease;
+  }
+
+  .slide {
+    width: 100%; /* each slide takes full container width */
+    flex-shrink: 0;
+    position: relative;
+    /* Maintain 16:9 aspect ratio */
+    padding-top: 56.25%; /* 9/16 = 0.5625 */
+  }
+
+  .slide img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+    user-select: none;
+  }
+
+  /* Caption */
+  .caption {
+    position: absolute;
+    bottom: 8px;
+    left: 12px;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem; /* Smaller font size */
+    font-weight: 600;
+    user-select: none;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  }
+
+  /* Move slides based on which radio is checked */
+  #slide1:checked ~ .slides {
+    transform: translateX(0%);
+  }
+  #slide2:checked ~ .slides {
+    transform: translateX(-100%);
+  }
+  #slide3:checked ~ .slides {
+    transform: translateX(-200%);
+  }
+  #slide4:checked ~ .slides {
+    transform: translateX(-300%);
+  }
+
+  /* Navigation dots container */
+  .navigation-dots {
+    text-align: center;
+    padding: 0.75rem 0 1rem 0;
+    background-color: #fff;
+    border-radius: 0 0 12px 12px;
+    user-select: none;
+  }
+
+  /* Navigation dots (labels) */
+  .navigation-dots label {
+    cursor: pointer;
+    height: 12px;
+    width: 12px;
+    margin: 0 6px;
+    background-color: #bbb;
+    display: inline-block;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  /* Highlight active dot */
+  #slide1:checked ~ .navigation-dots label[for="slide1"],
+  #slide2:checked ~ .navigation-dots label[for="slide2"],
+  #slide3:checked ~ .navigation-dots label[for="slide3"],
+  #slide4:checked ~ .navigation-dots label[for="slide4"] {
+    background-color: #0077cc;
+    box-shadow: 0 0 0 3px #0077cc;
+  }
+
+  /* Previous and Next buttons */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.35);
+    color: white;
+    padding: 0.55rem 1rem;
+    font-size: 1.8rem; /* Smaller size */
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.25s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 4px rgba(0,0,0,0.5);
+  }
+
+  .nav-btn:hover,
+  .nav-btn:focus {
+    background-color: rgba(0,0,0,0.65);
+    outline: none;
+  }
+
+  .prev {
+    left: 10px;
+  }
+
+  .next {
+    right: 10px;
+  }
+
+  /* Accessibility focus styles */
+  .nav-btn:focus-visible,
+  .navigation-dots label:focus-visible {
+    outline: 2px solid #0077cc;
+    outline-offset: 3px;
+  }
+
+  /* Responsive - small screens */
+  @media (max-width: 480px) {
+    .slider {
+      max-width: 100%;
+    }
+    .caption {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      bottom: 6px;
+      left: 10px;
+    }
+    .nav-btn {
+      font-size: 1.5rem;
+      padding: 0.4rem 0.75rem;
+    }
+    .navigation-dots label {
+      height: 10px;
+      width: 10px;
+      margin: 0 5px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="slider" role="region" aria-label="Image Carousel">
+
+  <!-- Hidden radio inputs for slides -->
+  <input type="radio" name="slider" id="slide1" checked />
+  <input type="radio" name="slider" id="slide2" />
+  <input type="radio" name="slider" id="slide3" />
+  <input type="radio" name="slider" id="slide4" />
+
+  <!-- Slides container -->
+  <div class="slides">
+    <div class="slide" aria-hidden="false">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Mountain Landscape" />
+      <div class="caption">Mountain Landscape</div>
+    </div>
+    <div class="slide" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=80" alt="Sunset over Ocean" />
+      <div class="caption">Sunset over Ocean</div>
+    </div>
+    <div class="slide" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80" alt="Forest Path" />
+      <div class="caption">Forest Path</div>
+    </div>
+    <div class="slide" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=1200&q=80" alt="City Skyline" />
+      <div class="caption">City Skyline</div>
+    </div>
+  </div>
+
+  <!-- Prev/Next controls -->
+  <label for="slide4" class="nav-btn prev" aria-label="Previous Slide">&#10094;</label>
+  <label for="slide2" class="nav-btn next" aria-label="Next Slide">&#10095;</label>
+
+  <label for="slide1" class="nav-btn prev" aria-label="Previous Slide" style="left: 10px; display:none;">&#10094;</label>
+  <label for="slide3" class="nav-btn next" aria-label="Next Slide" style="right: 10px; display:none;">&#10095;</label>
+
+  <!-- Navigation dots -->
+  <div class="navigation-dots" role="tablist" aria-label="Slide Navigation Dots">
+    <label for="slide1" role="tab" aria-controls="slide1" tabindex="0" aria-selected="true"></label>
+    <label for="slide2" role="tab" aria-controls="slide2" tabindex="0" aria-selected="false"></label>
+    <label for="slide3" role="tab" aria-controls="slide3" tabindex="0" aria-selected="false"></label>
+    <label for="slide4" role="tab" aria-controls="slide4" tabindex="0" aria-selected="false"></label>
+  </div>
+
+  <style>
+    /* Show/hide prev/next buttons according to checked input */
+    #slide1:checked ~ .prev[for="slide4"],
+    #slide1:checked ~ .next[for="slide2"] {
+      display: flex;
+    }
+    #slide2:checked ~ .prev[for="slide1"],
+    #slide2:checked ~ .next[for="slide3"] {
+      display: flex;
+    }
+    #slide3:checked ~ .prev[for="slide2"],
+    #slide3:checked ~ .next[for="slide4"] {
+      display: flex;
+    }
+    #slide4:checked ~ .prev[for="slide3"],
+    #slide4:checked ~ .next[for="slide1"] {
+      display: flex;
+    }
+  </style>
+</div>
+
+</body>
+</html>
